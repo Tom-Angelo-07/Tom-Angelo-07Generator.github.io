@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" type="image/png" href="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQyD-461keXKrLe2hEQh2rp7owl1Iq8tbpuBg&s">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>คำนวณใบงานมอเตอร์</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <h1>คำนวณสูตรใบงานมอเตอร์</h1>
+  </header>
+  
+  <main class="container">
+    <!-- สูตร Pout -->
+    <section class="formula-card">
+      <div class="formula-left">
+        <h2>สูตรหากำลังขาออก (Pout)</h2>
+        <p><strong>Pout = VL × IL</strong></p>
+      </div>
+      <div class="formula-right">
+        <label>VL (โวลต์):</label>
+        <input type="number" id="VL" placeholder="กรอกค่า VL">
+        
+        <label>IL (แอมป์):</label>
+        <input type="number" id="IL" placeholder="กรอกค่า IL">
+        
+        <button onclick="calculate('pout')">คำนวณ Pout</button>
+      </div>
+    </section>
+
+    <!-- สูตร Pin -->
+    <section class="formula-card">
+      <div class="formula-left">
+        <h2>สูตรหากำลังขาเข้า (Pin)</h2>
+        <p><strong>Pin = Vin × Iin</strong></p>
+      </div>
+      <div class="formula-right">
+        <label>Vin (โวลต์):</label>
+        <input type="number" id="Vin" placeholder="กรอกค่า Vin">
+        
+        <label>Iin (แอมป์):</label>
+        <input type="number" id="Iin" placeholder="กรอกค่า Iin">
+        
+        <button onclick="calculate('pin')">คำนวณ Pin</button>
+      </div>
+    </section>
+
+    <!-- สูตร %NRge -->
+    <section class="formula-card">
+      <div class="formula-left">
+        <h2>สูตรเปอร์เซ็นต์สปีดเรกกูเลชัน (%NRge)</h2>
+        <p><strong>%NRge = (Nonload - Nload) ÷ Nload × 100</strong></p>
+      </div>
+      <div class="formula-right">
+        <label>Nonload (รอบ/นาที):</label>
+        <input type="number" id="Nonload" placeholder="กรอกค่า Nonload">
+        
+        <label>Nload (รอบ/นาที):</label>
+        <input type="number" id="Nload" placeholder="กรอกค่า Nload">
+        
+        <button onclick="calculate('nrge')">คำนวณ %NRge</button>
+      </div>
+    </section>
+
+    <!-- สูตร Ia -->
+    <section class="formula-card">
+      <div class="formula-left">
+        <h2>สูตรหากระแส Armature (Ia)</h2>
+        <p><strong>Ia = Iin - Ifm</strong></p>
+      </div>
+      <div class="formula-right">
+        <label>Iin (แอมป์):</label>
+        <input type="number" id="Iin2" placeholder="กรอกค่า Iin">
+        
+        <label>Ifm (แอมป์):</label>
+        <input type="number" id="Ifm" placeholder="กรอกค่า Ifm">
+        
+        <button onclick="calculate('ia')">คำนวณ Ia</button>
+      </div>
+    </section>
+
+    <!-- สูตรแรงบิด T -->
+    <section class="formula-card">
+      <div class="formula-left">
+        <h2>สูตรแรงบิด (Torque)</h2>
+        <p><strong>T = (Pout × 60) ÷ (2π × N)</strong></p>
+      </div>
+      <div class="formula-right">
+        <label>Pout (วัตต์):</label>
+        <input type="number" id="PoutTorque" placeholder="กรอกค่า Pout">
+        
+        <label>N (รอบ/นาที):</label>
+        <input type="number" id="N" placeholder="กรอกค่า N">
+        
+        <button onclick="calculate('torque')">คำนวณ Torque</button>
+      </div>
+    </section>
+
+    <!-- สูตรประสิทธิภาพ Efficiency -->
+<section class="formula-card">
+  <div class="formula-left">
+    <h2>สูตรหาประสิทธิภาพ (Efficiency)</h2>
+    <p><strong>η = (Pout ÷ Pin) × 100%</strong></p>
+  </div>
+  <div class="formula-right">
+    <label>Pout (วัตต์):</label>
+    <input type="number" id="EffPout" placeholder="กรอกค่า Pout">
+    
+    <label>Pin (วัตต์):</label>
+    <input type="number" id="EffPin" placeholder="กรอกค่า Pin">
+    
+    <button onclick="calculate('efficiency')">คำนวณประสิทธิภาพ</button>
+  </div>
+</section>
+
+<button class="calculate-all" onclick="calculateAll()">คำนวณทั้งหมด</button>
+
+    <button class="history-btn" onclick="viewHistory()">ดูประวัติการคำนวณ</button>
+  </main>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
+

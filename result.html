@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" type="image/png" href="https://i.pinimg.com/474x/d8/b0/b8/d8b0b842ed9ca84e71edce6378d57227.jpg">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ผลลัพธ์การคำนวณ</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <h1>ผลลัพธ์การคำนวณ</h1>
+  </header>
+
+  <main class="container" style="text-align:center; padding:30px;"> 
+    <h2 id="resultText">กำลังโหลดผลลัพธ์...</h2> 
+    <a href="index.html" 
+    style="display:inline-block;
+    margin-top:20px;padding:10px 20px;
+    background:#2563eb;
+    color:white;border-radius:6px;
+    text-decoration:none;">
+    กลับหน้าหลัก
+</a> 
+</main>
+
+<div id="results"></div>
+<script>
+  const results = JSON.parse(localStorage.getItem('allResults'));
+  const lastResult = localStorage.getItem('lastResult');
+  const resultText = document.getElementById('resultText');
+  const container = document.getElementById('results');
+
+  if (results && results.length > 0) {
+    resultText.style.display = 'none';
+    results.forEach(r => {
+      let p = document.createElement('p');
+      p.textContent = r;
+      container.appendChild(p);
+    });
+  } else if (lastResult) {
+    resultText.innerText = lastResult;
+  } else {
+    resultText.innerText = "ไม่มีผลลัพธ์";
+  }
+</script>
+
+</body>
+</html>
